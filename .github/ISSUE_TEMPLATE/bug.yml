@@ -1,0 +1,17 @@
+name: Something is broken
+description: A pet misbehaves or the app doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: input
+    attributes:
+      label: Monitors and their scaling
+      placeholder: Two monitors, 100% and 150%
