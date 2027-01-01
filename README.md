@@ -1,4 +1,4 @@
-# Ledgelings
+# Ledge Pets
 
 Tiny pixel pets that live on your Windows desktop. They walk along your taskbar, climb aboard
 your windows, nap, and fall off when you close the window under them.
@@ -10,7 +10,7 @@ your windows, nap, and fall off when you close the window under them.
 
 ## Get it
 
-Download `ledgelings.exe` from the [latest release](../../releases/latest) and run it. There is
+Download `ledge-pets.exe` from the [latest release](../../releases/latest) and run it. There is
 nothing to install.
 
 Windows may say it doesn't recognise the app, because it isn't signed. If you'd rather not trust
@@ -33,7 +33,7 @@ Pets hide while a game or video is fullscreen.
 - It never goes online.
 - It is about 220 KB. In a 20-second check with one pet out, it used about 11 MB of memory and
   0.1% of one CPU core. That was one PC, so yours may differ.
-- Settings and your own pets are in `%APPDATA%\Ledgelings`. To uninstall, delete that folder and
+- Settings and your own pets are in `%APPDATA%\Ledge Pets`. To uninstall, delete that folder and
   the exe.
 
 ## Build it yourself

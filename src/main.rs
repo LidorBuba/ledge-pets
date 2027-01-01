@@ -1,11 +1,11 @@
-//! The Windows half of Ledgelings: one see-through window per pet, plus a tray icon.
+//! The Windows half of Ledge Pets: one see-through window per pet, plus a tray icon.
 
 #![windows_subsystem = "windows"]
 
 #[cfg(not(windows))]
-compile_error!("Ledgelings only runs on Windows for now.");
+compile_error!("Ledge Pets only runs on Windows for now.");
 
-use ledgelings::{
+use ledge_pets::{
     brain::{Body, Platform, Rect, World},
     pet::{Anim, Pet},
     render, BUILTIN,
@@ -96,7 +96,7 @@ fn with_app<T>(f: impl FnOnce(&mut App) -> T) -> Option<T> {
 
 fn main() {
     unsafe {
-        let _mutex = CreateMutexW(null(), 0, w!("LedgelingsIsRunning"));
+        let _mutex = CreateMutexW(null(), 0, w!("LedgePetsIsRunning"));
         if GetLastError() == ERROR_ALREADY_EXISTS {
             return;
         }
@@ -104,8 +104,8 @@ fn main() {
 
         let instance = GetModuleHandleW(null());
         for (name, proc) in [
-            (w!("LedgelingsController"), controller_proc as WndProc),
-            (w!("LedgelingsPet"), pet_proc as WndProc),
+            (w!("LedgePetsController"), controller_proc as WndProc),
+            (w!("LedgePetsPet"), pet_proc as WndProc),
         ] {
             let class = WNDCLASSW {
                 lpfnWndProc: Some(proc),
@@ -118,8 +118,8 @@ fn main() {
         }
         let controller = CreateWindowExW(
             0,
-            w!("LedgelingsController"),
-            w!("Ledgelings"),
+            w!("LedgePetsController"),
+            w!("Ledge Pets"),
             WS_POPUP,
             0,
             0,
@@ -131,6 +131,7 @@ fn main() {
             null(),
         );
 
+        move_old_data();
         let (pets, problems) = load_pets();
         let (names, size) = load_settings();
         let mut app = App {
@@ -166,11 +167,23 @@ type WndProc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
 
 // ---------------------------------------------------------------- pets and settings on disk
 
-fn data_folder() -> PathBuf {
-    PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("Ledgelings")
+fn app_data() -> PathBuf {
+    PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default())
 }
 
-/// Built-in pets first, then the user's own from `%APPDATA%\Ledgelings\pets`.
+fn data_folder() -> PathBuf {
+    app_data().join("Ledge Pets")
+}
+
+/// Version 0.1.0 was called Ledgelings. Its settings and pets move to the new folder once.
+fn move_old_data() {
+    let old = app_data().join("Ledgelings");
+    if old.is_dir() && !data_folder().exists() {
+        let _ = fs::rename(old, data_folder());
+    }
+}
+
+/// Built-in pets first, then the user's own from `%APPDATA%\Ledge Pets\pets`.
 fn load_pets() -> (Vec<Pet>, Vec<String>) {
     let mut pets: Vec<Pet> = BUILTIN
         .iter()
@@ -234,7 +247,7 @@ fn show_problems(problems: &[String]) {
         "Some pets could not be loaded:\n\n{}",
         problems.join("\n")
     ));
-    unsafe { MessageBoxW(null_mut(), text.as_ptr(), w!("Ledgelings"), MB_ICONWARNING) };
+    unsafe { MessageBoxW(null_mut(), text.as_ptr(), w!("Ledge Pets"), MB_ICONWARNING) };
 }
 
 fn wide(text: &str) -> Vec<u16> {
@@ -280,8 +293,8 @@ impl App {
         unsafe {
             let hwnd = CreateWindowExW(
                 WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-                w!("LedgelingsPet"),
-                w!("Ledgelings pet"),
+                w!("LedgePetsPet"),
+                w!("Ledge Pets pet"),
                 WS_POPUP,
                 0,
                 0,
@@ -370,7 +383,7 @@ impl App {
             data.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
             data.uCallbackMessage = WM_TRAY;
             data.hIcon = self.icon;
-            for (to, from) in data.szTip.iter_mut().zip(wide("Ledgelings")) {
+            for (to, from) in data.szTip.iter_mut().zip(wide("Ledge Pets")) {
                 *to = from;
             }
             Shell_NotifyIconW(action, &data);

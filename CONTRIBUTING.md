@@ -26,7 +26,7 @@ cargo test
 If you added or changed a pet, `cargo run --example preview` redraws `docs/pets.png`. If you can't
 run it, leave that to a maintainer.
 
-For anything big, open an issue first so nobody's work is wasted. Ledgelings should stay small:
+For anything big, open an issue first so nobody's work is wasted. Ledge Pets should stay small:
 think twice before adding a dependency, and it should never go online.
 
 ## Be kind

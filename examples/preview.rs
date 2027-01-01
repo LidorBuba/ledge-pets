@@ -1,7 +1,7 @@
 //! Draws every frame of every built-in pet into one picture:
 //! `cargo run --example preview` writes `docs/pets.png`.
 
-use ledgelings::{
+use ledge_pets::{
     pet::{Anim, Pet},
     render::{draw, HEADROOM},
     BUILTIN,

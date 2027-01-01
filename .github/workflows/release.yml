@@ -12,6 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: cargo test --locked
       - run: cargo build --release --locked
-      - run: gh release create $env:GITHUB_REF_NAME target/release/ledgelings.exe --generate-notes
+      - run: gh release create $env:GITHUB_REF_NAME target/release/ledge-pets.exe --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

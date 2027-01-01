@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- New name: Ledgelings is now **Ledge Pets**, so the name says what it does
+- The download is now called `ledge-pets.exe`
+- Your settings and your own pets move to the new folder, `%APPDATA%\Ledge Pets`, the first time
+  you run it
+
 ## 0.1.0
 
 The first version.

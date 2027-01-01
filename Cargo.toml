@@ -1,10 +1,10 @@
 [package]
-name = "ledgelings"
-version = "0.1.0"
+name = "ledge-pets"
+version = "0.1.1"
 edition = "2021"
 description = "Tiny pixel pets that live on your Windows desktop. Every pet is one text file."
 license = "MIT"
-repository = "https://github.com/LidorBuba/ledgelings"
+repository = "https://github.com/LidorBuba/ledge-pets"
 publish = false
 
 [target.'cfg(windows)'.dependencies]
